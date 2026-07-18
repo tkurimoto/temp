@@ -1,0 +1,77 @@
+{
+  "_comment": "~/.claude/settings.json の hooks キーにマージする断片（実際の設定ファイルにはこの_commentは不要）",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/tomonao/work/ollama_proj/planck_cc_glowing/host/lighting.py\" active 2>/dev/null || true",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/tomonao/work/ollama_proj/planck_cc_glowing/host/lighting.py\" active 2>/dev/null || true",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/tomonao/work/ollama_proj/planck_cc_glowing/host/lighting.py\" waiting 2>/dev/null || true",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PermissionDenied": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/tomonao/work/ollama_proj/planck_cc_glowing/host/lighting.py\" active 2>/dev/null || true",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/tomonao/work/ollama_proj/planck_cc_glowing/host/lighting.py\" idle 2>/dev/null || true",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/tomonao/work/ollama_proj/planck_cc_glowing/host/lighting.py\" idle 2>/dev/null || true",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
